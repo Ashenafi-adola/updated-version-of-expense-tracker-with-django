@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .menu{
+            height: 100%;
+            width: 250px;
+            position:fixed;
+            overflow-x: hidden;
+            display: inline-block;
+            background: #000;
+            top: 0px;
+            left: 0px;
+        }
+        .menu a{
+            display: block;
+            text-decoration: none;
+            font-size: 24px;
+            margin: 5px;
+            color: white;
+            padding: 10px;
+
+        }
+        .menu a:hover{
+            background: #444;
+        }
+        
+        .main{
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses</title>
+</head>
+<body>
+    <div class="menu">
+        <a href="/">Home</a>
+        <a href="/add">Add Expense</a>
+        <a href="/view">View Expense</a>
+        <a href="/filter">Filter Expenses</a>
+    </div>
+    <div class="main">
+        {% block header %}
+        {% endblock %}
+        <div class="content">
+            {% block content%}
+        
+            {% endblock %}
+        </div>
+    </div>
+    
+    
+</body>
+</html>

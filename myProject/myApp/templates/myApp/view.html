@@ -1,0 +1,49 @@
+{% extends 'myApp/base.html' %}
+ {% block header %}
+        <h1>View All Expenses</h1>
+        <hr>
+{% endblock %}
+{% block content %}
+<style>
+    
+    table{
+        margin-left: auto;
+        margin-right: auto;
+        width: 800px;
+
+    }
+    table, th, td{
+    
+        border: solid black 1px;
+        border-collapse: collapse;
+    }
+</style>
+   
+    <table>
+        <thead>
+            <tr>
+                <th >Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        
+            {% for i in ex.all %}
+            <tr>
+                <td>{{i.category}}</td> 
+                <td>{{i.amount}} $</td>
+                <td>{{i.Date}}</td>
+            </tr>
+        
+            {% endfor %}
+            <tr>
+                <td>Total</td>
+                <td>{{total}} $</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    <hr>
+    
+{% endblock %}
